@@ -33,7 +33,33 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+// Parameterized function without return using a static variable
+void displayIncremental(float step) {
+    static float val = 100.00;
+    val += step;
+    printf("%.2f  ", val);
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    if (n == 1) {
+        displayIncremental(1.25);
+        displayIncremental(100.25);
+        displayIncremental(100.25);
+        displayIncremental(100.25);
+        displayIncremental(100.75);
+        printf("\n");
+    }
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/q3NW2xJVuHYHYoGKYZDY
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +105,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int div(int a, int b) { return a / b; }
+
+int main() {
+    int a, b, ch;
+    int (*op[4])(int, int) = {add, sub, mul, div};
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("1.Add  2.Sub  3.Mul  4.Div\nChoice: ");
+    scanf("%d", &ch);
+
+    if (ch >= 1 && ch <= 4)
+        printf("Result: %d\n", op[ch - 1](a, b));
+    else
+        printf("Invalid choice\n");
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/6GaxwCygWSfeP0Wv9JDU
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +175,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Employee {
+    int id;
+    char name[50];
+    float salary;
+};
+
+int main() {
+    struct Employee e[50];
+    int n, i;
+    float max = 0;
+
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter ID, Name, Salary for employee %d: ", i + 1);
+        scanf("%d %s %f", &e[i].id, e[i].name, &e[i].salary);
+
+        if (e[i].salary > max)
+            max = e[i].salary;
+    }
+
+    printf("\nHighest Salary Employee(s):\n");
+    for (i = 0; i < n; i++) {
+        if (e[i].salary == max)
+            printf("%d  %s  %.2f\n", e[i].id, e[i].name, e[i].salary);
+    }
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/5lBhO8xtKDHJXXco05T6
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +252,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Person {
+    int birthYear;
+    int currentYear;
+    int age;
+};
+
+// Passing structure by reference using pointer
+void calculateAge(struct Person *p) {
+    p->age = p->currentYear - p->birthYear;
+}
+
+int main() {
+    struct Person p;
+
+    printf("Enter birth year and current year: ");
+    scanf("%d %d", &p.birthYear, &p.currentYear);
+
+    calculateAge(&p); // Pass address of structure
+
+    printf("Present Age: %d years\n", p.age);
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/tIWRXBszNfpc6dMrhMIq
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +314,28 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union Data {
+    int num;
+    char ch;
+};
+
+int main() {
+    union Data d;
+    union Data *ptr = &d; // Pointer to union
+
+    printf("Enter an integer (e.g., 65): ");
+    scanf("%d", &ptr->num);
+
+    printf("As integer: %d\n", ptr->num);
+    printf("As character: %c\n", ptr->ch);
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/uW8oxARkvPtn1rwfcNmI
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
